@@ -1,0 +1,104 @@
+# 1. OVERALL METRICS
+- Total samples: 2255
+- Accuracy: 87.32%
+
+- Total errors: 286
+
+# 2. CONFUSION MATRIX
+```
+                    Pred entailment  Pred neutral  Pred contradiction
+True entailment                 649            30                  60
+True neutral                     37           675                  52
+True contradiction               49            58                 645
+```
+
+# 3. CLASSIFICATION REPORT
+```
+               precision    recall  f1-score   support
+
+   entailment       0.88      0.88      0.88       739
+      neutral       0.88      0.88      0.88       764
+contradiction       0.85      0.86      0.85       752
+
+     accuracy                           0.87      2255
+    macro avg       0.87      0.87      0.87      2255
+ weighted avg       0.87      0.87      0.87      2255
+
+```
+
+# 4. MOST COMMON CONFUSIONS
+```
+true_label_name pred_label_name  count
+     entailment   contradiction     60
+  contradiction         neutral     58
+        neutral   contradiction     52
+  contradiction      entailment     49
+        neutral      entailment     37
+     entailment         neutral     30
+```
+
+# 5. EXAMPLES OF MOST COMMON ERRORS
+### --- TRUE: ENTAILMENT | PRED: CONTRADICTION (Count: 60) ---
+**P**: Các bên liên quan đang đàm phán về các điều khoản cụ thể và sẽ đưa ra một đề xuất chung trước ngày 20/5.
+**H**: Ngày 20/5 là hạn chót để Mỹ và hãng Xiaomi đưa ra các điều khoản thỏa thuận cụ thể.
+
+**P**: Sau khi bị loại khỏi cuộc đua, Luca Corberi đã ném một mảnh vỡ từ xe go kart của mình vào một tay đua đối thủ.
+**H**: Luca Corberi làm bị thương tay của tay đua đối thủ bằng mảnh vỡ của xe anh ta.
+
+**P**: Ronaldo cũng là cầu thủ chạm mốc 100 bàn nhanh nhất trong màu áo Juventus.
+**H**: Ronaldo đã ghi 100 bàn nhanh nhất cho Juventus trong số các cầu thủ từ xưa đến nay.
+
+**P**: Vào tuần cuối cùng của Lễ Phục sinh, Will Hunn ở Atlanta, Georgia mời cô bạn gái Brittney ngồi trực thăng đi nếm rượu.
+**H**: Brittney và bạn trai Will Hunn của cô ấy đã từng đi trực thăng cùng nhau.
+
+**P**: Tang vật thu giữ tại hiện trường là hơn 86 triệu đồng, một số ngoại tệ...
+**H**: Nhóm tội phạm còn tiến hành sử dụng ngoại tệ để đánh bài ăn tiền.
+
+### --- TRUE: CONTRADICTION | PRED: NEUTRAL (Count: 58) ---
+**P**: Ngày 11/3, Chase Gharrity đệ đơn kiện Elon Musk vì những phát ngôn của ông trên Twitter đã gây thiệt hại về tài chính cho Tesla lẫn các cổ đông.
+**H**: Những phát ngôn gây chia rẽ sắc tộc của Elon Musk đã làm ảnh hưởng đến Tesla.
+
+**P**: Ban lãnh đạo ngân hàng cho biết, ông Thuỵ giữ vị trí lãnh đạo tại các doanh nghiệp lớn nhiều năm nên có thể đóng góp tích cực cho hoạt động của nhà băng.
+**H**: Trước khi được lên làm lãnh đạo, thời còn trẻ ông Thụy đã từng phải đi nhặt ve chai kiếm sống qua ngày.
+
+**P**: Trong các chuyến đi, hành lí là thứ không thể thiếu.
+**H**: Khi di chuyển bằng máy bay, hành khách phải ký gửi hành lý nếu hành lý xách tay quá mức cho phép.
+
+**P**: Sở Giáo dục và Đào tạo Nghệ An vừa ban hành kế hoạch khảo sát năng lực giáo viên tiếng Anh trong các cơ sở giáo dục phổ thông và giáo dục thường xuyên trên địa bàn.
+**H**: Kế hoạch khảo sát này đã bị huy bỏ do ảnh hưởng của dịch Covid-19 đang lan rộng ra trên địa bàn tỉnh.
+
+**P**: TP HCM năm nay có hơn 99.500 học sinh tốt nghiệp THCS, trong đó khoảng 83.300 em đăng ký dự thi vào lớp 10 THPT công lập, gồm cả hệ chuyên và tích hợp.
+**H**: TP HCM năm nay có hơn 99.500 học sinh tốt nghiệp THPT, cao hơn bao giờ hết.
+
+### --- TRUE: NEUTRAL | PRED: CONTRADICTION (Count: 52) ---
+**P**: Những thanh niên này ở Cần Thơ và Hậu Giang, hẹn nhau trên mạng xã hội, kéo đến quốc lộ 61 C, đoạn qua huyện Vị Thuỷ, Hậu Giang, khuya 27/4.
+**H**: Cần Thơ và Hậu Giang luôn có những người bạn thân thiết, họ chỉ có thể nhắn nhau qua mạng xã hội, khuya 27/4 lần đầu họ có thể gặp nhau được.
+
+**P**: Theo đó, hàng trăm chiếc móc khóa hình sao biển nhồi bông do doanh nghiệp xã hội Kymviet sản xuất đã khiến nhiều hành khách bất ngờ và thích thú.
+**H**: Móc khóa sao biển được phát hành với chất liệu nhựa mica.
+
+**P**: Giới chức địa phương cho biết không quân Israel không kích một phòng khám khiến phòng xét nghiệm Covid-19 tại đây phải dừng hoạt động.
+**H**: Đợt không kích của quân đội Israel không gây thiệt hại về người và của đối với Palestine.
+
+**P**: Ngay sau thông báo của Elon Musk trên Twitter, giá Bitcoin bất ngờ tụt xuống mức 48.000 USD mỗi đồng, trước khi về trở lại mức 50.000 USD.
+**H**: Bitcoin đã phần nào giúp mọi người cảm thấy thân thuộc với thời đại số nên họ đã tranh nhau mua, nhờ thế đẫy giá trị Bitcoin tăng vọt.
+
+**P**: Báo cáo của cơ quan chức năng cho thấy hai hacker này đã giả gian lận thuế từ năm 2018.
+**H**: Số lượng hacker trong nhóm tấn công vào quỹ thuế nhà nước lên đến 10 người.
+
+### --- TRUE: CONTRADICTION | PRED: ENTAILMENT (Count: 49) ---
+**P**: Các đại diện châu Á sáu lần liên tiếp thắng phần thi "Trang phục dân tộc đẹp nhất" ở Miss Universe, từ năm 2014 đến 2019.
+**H**: Không phải châu lục nào khác, mà châu Á với những nền văn hóa, dân tộc phong phú, đa dạng trải rộng khắp mọi quốc gia đã chiến thắng phần thi "Trang phục dân tộc đẹp nhất" ở Miss Universe từ năm 2014 đến 2019.
+
+**P**: Hoàng Anh Gia Lai ghi nhận doanh thu quý I chưa đến 300 tỷ đồng do không còn hợp nhất Công ty Nông nghiệp Quốc tế Hoàng Anh Gia Lai.
+**H**: Doanh thu của Hoàng Anh Gia Lai thấp hơn gần một phần hai so với cùng kì năm trước.
+
+**P**: Chính quyền quận Bắc Từ Liêm dỡ phong tỏa 3 tòa nhà ở khu đô thị Goldmark City, phường Phú Diễn, riêng tầng 23 tòa R4A tiếp tục cách ly.
+**H**: Khu đô thị Goldmark City, phường Phú Diễn có nhiều hơn 2 tòa nhà bị giăng dây phong tỏa, không được ra vào.
+
+**P**: Với tình trạng bệnh viện thiếu thốn giường bệnh và oxy y tế trước đây, Delhi là một trong những khu vực bị ảnh hưởng nặng nề nhất ở Ấn Độ.
+**H**: Ấn Độ là một quốc gia bị ảnh hưởng trầm trọng bởi dịch Covid-19.
+
+**P**: Thời gian thí điểm trong 2 năm với 20 xe.
+**H**: 20 chiếc xe chạy bằng điện đã được áp dụng chạy thử tại Cần Giờ.
+

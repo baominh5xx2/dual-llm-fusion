@@ -1,0 +1,12 @@
+sentence1,sentence2,label
+"Tôi thích xem phim vào cuối tuần.","Tôi thường xem phim vào cuối tuần.",0
+"Tôi thích xem phim vào cuối tuần.","Tôi không thích xem phim.",1
+"Tôi thích xem phim vào cuối tuần.","Tôi ghét xem phim và không bao giờ xem.",2
+"Bánh mì là món ăn đường phố nổi tiếng.","Bánh mì là một món ăn đường phố rất nổi tiếng.",0
+"Bánh mì là món ăn đường phố nổi tiếng.","Phở là món ăn đường phố nổi tiếng.",1
+"Bánh mì là món ăn đường phố nổi tiếng.","Bánh mì không phải là món ăn nổi tiếng.",2
+"Hà Nội là thủ đô của Việt Nam.","Thủ đô của Việt Nam là Hà Nội.",0
+"Hà Nội là thủ đô của Việt Nam.","Sài Gòn là thủ đô của Việt Nam.",1
+"Hà Nội là thủ đô của Việt Nam.","Hà Nội không phải là thủ đô của Việt Nam.",2
+"Tôi đang học lập trình Python.","Tôi đang học ngôn ngữ lập trình Python.",0
+

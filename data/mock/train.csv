@@ -1,0 +1,12 @@
+sentence1,sentence2,label
+"Tôi thích ăn phở vào buổi sáng.","Tôi thường ăn phở vào buổi sáng.",0
+"Tôi thích ăn phở vào buổi sáng.","Tôi không thích ăn phở.",1
+"Tôi thích ăn phở vào buổi sáng.","Tôi ghét phở và không bao giờ ăn.",2
+"Hôm nay trời rất đẹp và nắng to.","Thời tiết hôm nay rất tốt với ánh nắng mặt trời.",0
+"Hôm nay trời rất đẹp và nắng to.","Hôm nay trời mưa to.",1
+"Hôm nay trời rất đẹp và nắng to.","Hôm nay trời rất xấu và không có nắng.",2
+"Chó là loài động vật trung thành.","Chó được biết đến là loài vật rất trung thành với chủ.",0
+"Chó là loài động vật trung thành.","Mèo là loài động vật trung thành.",1
+"Chó là loài động vật trung thành.","Chó là loài động vật không trung thành.",2
+"Tôi đang học tiếng Việt.","Tôi đang học ngôn ngữ Việt Nam.",0
+

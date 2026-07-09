@@ -1,0 +1,12 @@
+sentence1,sentence2,label
+"Tôi thích đọc sách vào buổi tối.","Tôi thường đọc sách vào buổi tối.",0
+"Tôi thích đọc sách vào buổi tối.","Tôi không thích đọc sách.",1
+"Tôi thích đọc sách vào buổi tối.","Tôi ghét đọc sách và không bao giờ đọc.",2
+"Xe máy là phương tiện phổ biến ở Việt Nam.","Xe máy được sử dụng rất nhiều ở Việt Nam.",0
+"Xe máy là phương tiện phổ biến ở Việt Nam.","Ô tô là phương tiện phổ biến ở Việt Nam.",1
+"Xe máy là phương tiện phổ biến ở Việt Nam.","Xe máy không phổ biến ở Việt Nam.",2
+"Cà phê là thức uống yêu thích của người Việt.","Người Việt rất thích uống cà phê.",0
+"Cà phê là thức uống yêu thích của người Việt.","Trà là thức uống yêu thích của người Việt.",1
+"Cà phê là thức uống yêu thích của người Việt.","Người Việt không thích cà phê.",2
+"Tôi đang làm việc tại công ty.","Tôi đang làm việc ở một công ty.",0
+

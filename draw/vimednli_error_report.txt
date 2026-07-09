@@ -1,0 +1,120 @@
+# 1. OVERALL METRICS
+- Total samples: 1395
+- Accuracy: 83.01%
+
+- Total errors: 237
+
+# 2. CONFUSION MATRIX
+```
+                    Pred entailment  Pred neutral  Pred contradiction
+True entailment                 375            61                  29
+True neutral                     79           357                  29
+True contradiction               17            22                 426
+```
+
+# 3. CLASSIFICATION REPORT
+```
+               precision    recall  f1-score   support
+
+   entailment       0.80      0.81      0.80       465
+      neutral       0.81      0.77      0.79       465
+contradiction       0.88      0.92      0.90       465
+
+     accuracy                           0.83      1395
+    macro avg       0.83      0.83      0.83      1395
+ weighted avg       0.83      0.83      0.83      1395
+
+```
+
+# 4. MOST COMMON CONFUSIONS
+```
+        label pred_label_name  count
+      neutral      entailment     79
+   entailment         neutral     61
+   entailment   contradiction     29
+      neutral   contradiction     29
+contradiction         neutral     22
+contradiction      entailment     17
+```
+
+# 5. EXAMPLES OF MOST COMMON ERRORS
+### --- TRUE: NEUTRAL | PRED: ENTAILMENT (Count: 79) ---
+**P**: bệnh đái tháo đường type i num
+**H**: bệnh nhân không cần insulin
+
+**P**: chf ef giá tiền num
+**H**: phàn nàn về việc khó thở
+
+**P**: rituxan bắt đầu được num tuần trong num
+**H**: tiền sử ung thư
+
+**P**: bệnh nhiễm trùng đường tiểu uti tái phát klebsiela kháng ampicilin enterococus kháng levo num
+**H**: bệnh nhân nữ
+
+**P**: ông đã được cho lasix giá tiền mg iv x num với phản ứng tốt
+**H**: bệnh nhân suy tim sung huyết chf
+
+### --- TRUE: ENTAILMENT | PRED: NEUTRAL (Count: 61) ---
+**P**: trong tuần qua trước khi đến anh ta đã uể oải hơn và khó mà kích động
+**H**: tuần qua nó ít cảnh giác hơn
+
+**P**: bệnh phổi tắc nghẽn mạn tính hen spirometry fvc giá tiền giá tiền fev giá tiền giá tiền giá tiền fev num fvc giá tiền dlco giá tiền lung vol tlc giá tiền frc giá tiền rv giá tiền
+**H**: bệnh nhân có tiền sử bệnh phổi tắc nghẽn
+
+**P**: cô ấy nói chuyện với nhóm ung thư của mình và được kê đơn oxycodone giá tiền mg mà cô ấy uống
+**H**: bệnh nhân có vấn đề về đau
+
+**P**: pmibi có một khuyết tật vừa phải cố định liên quan đến phần nền của thành bên
+**H**: có dấu hiệu bất thường ở thành bên
+
+**P**: tim mạch s num và s num không có tiếng thổi
+**H**: bệnh nhân không có tiếng tim bất thường
+
+### --- TRUE: ENTAILMENT | PRED: CONTRADICTION (Count: 29) ---
+**P**: không có tiền sử máu đông hay huyết khối tĩnh mạch sâu chưa từng bị đau ngực trước một tuần trước
+**H**: bệnh nhân đau thắt ngực
+
+**P**: vào ngày một cuộc chọc dò tủy sống đã được thực hiện mà âm tính với các tế bào ác tính
+**H**: bệnh nhân đã được phẫu thuật
+
+**P**: điện tâm đồ cho thấy trầm cảm sóng t ở v giá tiền không có điện tâm đồ trước đó để so sánh
+**H**: điện tâm đồ cho thấy dấu hiệu của thiếu máu cục bộ tim
+
+**P**: bác sĩ thần kinh của cô cũng đề cập rằng cô bị đau đầu khi uống excedrin quá nhiều nhưng không cải thiện với amitriptyline hoặc topamax
+**H**: bệnh nhân bị đau đầu kinh niên
+
+**P**: chỉ số bạch cầu giá tiền dung tích hồng cầu giá tiền
+**H**: số lượng bạch cầu tăng nhẹ
+
+### --- TRUE: NEUTRAL | PRED: CONTRADICTION (Count: 29) ---
+**P**: trong tuần qua trước khi đến anh ta đã uể oải hơn và khó mà kích động
+**H**: anh ta mất phương hướng và phàn nàn về sự yếu kém
+
+**P**: không thấy đau ngực hay sốt
+**H**: kết quả khám lâm sàng âm tính
+
+**P**: điện tâm đồ cho thấy trầm cảm sóng t ở v giá tiền không có điện tâm đồ trước đó để so sánh
+**H**: bệnh nhân bị đau ngực
+
+**P**: do đó cô đã được nhận vào để đánh giá và điều trị thêm
+**H**: bệnh nhân có ung thư thận
+
+**P**: sau cuộc thảo luận với cha mẹ có vẻ như là đợt đầu tiên đã muộn khoảng năm giờ tuổi khi người cha chỉ chú ý đến các chuyển động nhịp nhàng của cánh tay phải
+**H**: bệnh nhân co giật
+
+### --- TRUE: CONTRADICTION | PRED: NEUTRAL (Count: 22) ---
+**P**: trong thời gian nằm viện bệnh nhân dần dần bị rối loạn nhu cầu bipap và sau đó là nrb
+**H**: bệnh nhân đang được thở máy
+
+**P**: bệnh nhân nữ giá tiền tuổi có tiền sử xuất huyết chẩm đỉnh phải tuổi giá tiền giá tiền
+**H**: não của bệnh nhân bình thường
+
+**P**: ông đã được cho lasix giá tiền mg iv x num với phản ứng tốt
+**H**: bệnh nhân đã cạn dịch
+
+**P**: bệnh nhân không rõ tên giá tiền đã ngừng điều trị u tủy kể từ đó
+**H**: bệnh nhân chưa bao giờ dùng thuốc
+
+**P**: phẫu thuật ghép đùi sau ngoài bên trái
+**H**: bệnh nhân chưa có can thiệp trước
+

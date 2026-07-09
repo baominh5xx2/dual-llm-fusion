@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ViHLM-NLI — Model Architecture (Figure 1)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:34px 28px;background:linear-gradient(180deg,#eef1f5,#e7ebf1);min-height:100vh;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#1f2937}
+  .page{max-width:1580px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:16px;flex-wrap:wrap}
+  .overline{font-size:10.5px;font-weight:700;letter-spacing:2.2px;color:#6b7280;margin-bottom:5px}
+  h1{margin:0;font-size:17.5px;font-weight:650;color:#111827}
+  .btns{display:flex;gap:8px}
+  button{font:600 12.5px 'Segoe UI',Arial;color:#374151;background:#fff;border:1px solid #d1d5db;border-radius:8px;padding:8px 15px;cursor:pointer;transition:.15s}
+  button:hover{box-shadow:0 3px 10px rgba(15,23,42,.12);transform:translateY(-1px)}
+  button.primary{background:#1f2937;border-color:#1f2937;color:#fff}
+  .card{background:#fff;border:1px solid #e2e6ea;border-radius:14px;box-shadow:0 14px 36px rgba(15,23,42,.08);padding:26px 18px 14px}
+  svg{width:100%;height:auto;display:block}
+  .caption{max-width:1150px;margin:20px auto 4px;font:13.5px/1.6 Cambria,Georgia,'Times New Roman',serif;color:#374151;text-align:justify;border-radius:4px;padding:2px 6px}
+  .caption:hover{outline:1.5px dashed #cbd5e1;outline-offset:4px}
+  .caption:focus{outline:1.5px solid #94a3b8;outline-offset:4px}
+  .hint{text-align:center;font-size:11px;color:#9ca3af;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="overline">ViHLM-NLI &middot; MODEL ARCHITECTURE</div>
+      <h1>Figure 1 — Hybrid BERT Encoder + 4-bit LLM Decoder with Self-Attention Fusion</h1>
+    </div>
+    <div class="btns">
+      <button onclick="dlSVG()">⬇ SVG</button>
+      <button onclick="dlPNG(2)">⬇ PNG 2×</button>
+      <button class="primary" onclick="dlPNG(4)">⬇ PNG 4× (≈300 DPI)</button>
+    </div>
+  </header>
+
+  <main class="card">
+  <svg id="fig" viewBox="0 0 1500 760" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI',system-ui,Arial,sans-serif">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#37474F"/>
+      </marker>
+      <filter id="sh" x="-30%" y="-30%" width="160%" height="180%">
+        <feDropShadow dx="0" dy="1.3" stdDeviation="2" flood-color="#1E293B" flood-opacity="0.13"/>
+      </filter>
+      <filter id="shc" x="-20%" y="-20%" width="140%" height="150%">
+        <feDropShadow dx="0" dy="2.2" stdDeviation="4" flood-color="#1E293B" flood-opacity="0.07"/>
+      </filter>
+      <linearGradient id="gInput" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF1"/><stop offset="1" stop-color="#FCF3DC"/></linearGradient>
+      <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FE"/><stop offset="1" stop-color="#E5EEFB"/></linearGradient>
+      <linearGradient id="gCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF3"/><stop offset="1" stop-color="#FAF3D9"/></linearGradient>
+      <linearGradient id="gPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FEF6FA"/><stop offset="1" stop-color="#F8E6F0"/></linearGradient>
+      <linearGradient id="gPurp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3ECFA"/><stop offset="1" stop-color="#EADDF6"/></linearGradient>
+      <linearGradient id="gFuse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E2F1"/><stop offset="1" stop-color="#F1D2E8"/></linearGradient>
+      <linearGradient id="gOut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAE0D9"/><stop offset="1" stop-color="#F6CFC4"/></linearGradient>
+      <linearGradient id="gTower" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F7FAFC"/></linearGradient>
+    </defs>
+    <style>
+      text{fill:#263238}
+      .s{font-family:'Segoe UI',system-ui,Arial,sans-serif}
+      .m{font-family:Cambria,'Cambria Math','Times New Roman',serif;font-style:italic}
+      .mu{font-family:Cambria,'Cambria Math','Times New Roman',serif;font-style:normal}
+      .ln{stroke:#37474F;stroke-width:1.5;fill:none}
+      .lna{stroke:#37474F;stroke-width:1.5;fill:none;marker-end:url(#arr)}
+      .dot{fill:#37474F}
+    </style>
+    <rect x="0" y="0" width="1500" height="760" fill="#ffffff"/>
+
+    <!-- ============ PANEL (a) ============ -->
+
+    <!-- Input container -->
+    <text class="s" font-size="11" font-style="italic" x="140" y="24" fill="#8A6D2F">Input</text>
+    <rect x="120" y="30" width="530" height="70" rx="16" fill="url(#gInput)" stroke="#DDA94B" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <rect class="bx" x="160" y="50" width="170" height="32" rx="8" fill="#E3ECFA" stroke="#5B7FB9" stroke-width="1.4" filter="url(#sh)"/>
+    <text class="s" font-size="12.5" font-weight="600" x="245" y="70" text-anchor="middle" fill="#2F4E7E">Premise Sentence</text>
+    <rect class="bx" x="420" y="50" width="190" height="32" rx="8" fill="#E5F4E8" stroke="#5FA877" stroke-width="1.4" filter="url(#sh)"/>
+    <text class="s" font-size="12.5" font-weight="600" x="515" y="70" text-anchor="middle" fill="#2F6B44">Hypothesis Sentence</text>
+
+    <!-- Routing: inputs -> encoders -->
+    <path class="lna" d="M245,82 V114 Q245,120 239,120 H184 Q178,120 178,126 V194"/>
+    <path class="lna" d="M515,82 V114 Q515,120 509,120 H328 Q322,120 322,126 V194"/>
+    <path class="ln"  d="M555,100 V205"/>
+    <circle class="dot" cx="555" cy="205" r="2.6"/>
+    <text class="m" font-size="10.5" x="563" y="146" fill="#607D8B">(P, H)</text>
+
+    <!-- Outer dual-stream container -->
+    <rect x="50" y="150" width="660" height="395" rx="20" fill="#FDFCF6" stroke="#A8ADB5" stroke-width="1.3" stroke-dasharray="7 5"/>
+
+    <!-- BERT encoder container -->
+    <rect x="80" y="175" width="320" height="340" rx="14" fill="url(#gBlue)" stroke="#7191BE" stroke-width="1.6" filter="url(#shc)"/>
+    <text class="s" font-size="12" font-weight="600" fill="#44608C" letter-spacing="0.4" transform="rotate(-90 98 345)" x="98" y="345" text-anchor="middle">BERT Encoder · Full Fine-tuning</text>
+
+    <!-- Tower 1 (premise) -->
+    <rect x="112" y="198" width="132" height="220" rx="10" fill="url(#gTower)" stroke="#B6C3CE" stroke-width="1.2" filter="url(#sh)"/>
+    <path class="ln" d="M178,198 V212"/>
+    <circle class="dot" cx="178" cy="212" r="2.6"/>
+    <path class="lna" d="M178,212 L146,240"/>
+    <path class="lna" d="M178,212 V240"/>
+    <path class="lna" d="M178,212 L210,240"/>
+    <path class="lna" d="M178,212 H123 Q118,212 118,217 V305 Q118,310 123,310 H124"/>
+    <rect x="126" y="242" width="104" height="40" rx="6" fill="#F6DCE8" stroke="#C2477E" stroke-width="1.3"/>
+    <text class="s" font-size="11" font-weight="600" x="178" y="259" text-anchor="middle" fill="#7A2B50">Multi-Head</text>
+    <text class="s" font-size="11" font-weight="600" x="178" y="273" text-anchor="middle" fill="#7A2B50">Self-Attention</text>
+    <path class="lna" d="M178,282 V296"/>
+    <rect x="126" y="298" width="104" height="24" rx="6" fill="#E4F1DE" stroke="#74A465" stroke-width="1.3"/>
+    <text class="s" font-size="10.5" font-weight="600" x="178" y="313.5" text-anchor="middle" fill="#3F6B33">Add &amp; Norm</text>
+    <path class="lna" d="M178,322 V334"/>
+    <circle class="dot" cx="178" cy="327" r="2.6"/>
+    <path class="lna" d="M178,327 H123 Q118,327 118,332 V387 Q118,392 123,392 H124"/>
+    <rect x="126" y="336" width="104" height="26" rx="6" fill="#E8E1F6" stroke="#7E63B8" stroke-width="1.3"/>
+    <text class="s" font-size="11" font-weight="600" x="178" y="352.5" text-anchor="middle" fill="#4A3A78">Feed Forward</text>
+    <path class="lna" d="M178,362 V378"/>
+    <rect x="126" y="380" width="104" height="24" rx="6" fill="#E4F1DE" stroke="#74A465" stroke-width="1.3"/>
+    <text class="s" font-size="10.5" font-weight="600" x="178" y="395.5" text-anchor="middle" fill="#3F6B33">Add &amp; Norm</text>
+
+    <!-- Tower 2 (hypothesis) -->
+    <rect x="256" y="198" width="132" height="220" rx="10" fill="url(#gTower)" stroke="#B6C3CE" stroke-width="1.2" filter="url(#sh)"/>
+    <path class="ln" d="M322,198 V212"/>
+    <circle class="dot" cx="322" cy="212" r="2.6"/>
+    <path class="lna" d="M322,212 L290,240"/>
+    <path class="lna" d="M322,212 V240"/>
+    <path class="lna" d="M322,212 L354,240"/>
+    <path class="lna" d="M322,212 H267 Q262,212 262,217 V305 Q262,310 267,310 H268"/>
+    <rect x="270" y="242" width="104" height="40" rx="6" fill="#F6DCE8" stroke="#C2477E" stroke-width="1.3"/>
+    <text class="s" font-size="11" font-weight="600" x="322" y="259" text-anchor="middle" fill="#7A2B50">Multi-Head</text>
+    <text class="s" font-size="11" font-weight="600" x="322" y="273" text-anchor="middle" fill="#7A2B50">Self-Attention</text>
+    <path class="lna" d="M322,282 V296"/>
+    <rect x="270" y="298" width="104" height="24" rx="6" fill="#E4F1DE" stroke="#74A465" stroke-width="1.3"/>
+    <text class="s" font-size="10.5" font-weight="600" x="322" y="313.5" text-anchor="middle" fill="#3F6B33">Add &amp; Norm</text>
+    <path class="lna" d="M322,322 V334"/>
+    <circle class="dot" cx="322" cy="327" r="2.6"/>
+    <path class="lna" d="M322,327 H267 Q262,327 262,332 V387 Q262,392 267,392 H268"/>
+    <rect x="270" y="336" width="104" height="26" rx="6" fill="#E8E1F6" stroke="#7E63B8" stroke-width="1.3"/>
+    <text class="s" font-size="11" font-weight="600" x="322" y="352.5" text-anchor="middle" fill="#4A3A78">Feed Forward</text>
+    <path class="lna" d="M322,362 V378"/>
+    <rect x="270" y="380" width="104" height="24" rx="6" fill="#E4F1DE" stroke="#74A465" stroke-width="1.3"/>
+    <text class="s" font-size="10.5" font-weight="600" x="322" y="395.5" text-anchor="middle" fill="#3F6B33">Add &amp; Norm</text>
+
+    <!-- Tower output dims -->
+    <text class="m" font-size="10.5" x="186" y="436" fill="#5A6B7B">L<tspan font-size="8" dy="3">premise</tspan><tspan dy="-3"> × d</tspan><tspan font-size="8" dy="3">BERT</tspan></text>
+    <text class="m" font-size="10.5" x="330" y="436" fill="#5A6B7B">L<tspan font-size="8" dy="3">hypothesis</tspan><tspan dy="-3"> × d</tspan><tspan font-size="8" dy="3">BERT</tspan></text>
+
+    <!-- Merge towers -->
+    <path class="lna" d="M178,404 V464 Q178,470 184,470 H236"/>
+    <path class="lna" d="M322,404 V464 Q322,470 316,470 H264"/>
+    <circle cx="250" cy="470" r="11" fill="#FFFFFF" stroke="#37474F" stroke-width="1.5"/>
+    <path d="M244.5,470 H255.5 M250,464.5 V475.5" stroke="#37474F" stroke-width="1.6"/>
+    <path class="lna" d="M250,481 V577"/>
+
+    <!-- LLM decoder container -->
+    <rect x="420" y="175" width="270" height="340" rx="14" fill="url(#gCream)" stroke="#C9B458" stroke-width="1.6" filter="url(#shc)"/>
+    <text class="s" font-size="12" font-weight="600" fill="#8A7A2E" letter-spacing="0.4" transform="rotate(90 672 345)" x="672" y="345" text-anchor="middle">LLM Decoder (4-bit) · LoRA Fine-tuning</text>
+
+    <path class="lna" d="M555,205 H493 Q487,205 487,211 V250"/>
+    <path class="lna" d="M555,205 H593 Q599,205 599,211 V250"/>
+
+    <!-- Frozen W0 -->
+    <rect x="442" y="253" width="90" height="112" rx="8" fill="#FDF3C9" stroke="#C9A227" stroke-width="1.4" filter="url(#sh)"/>
+    <text font-size="15" x="487" y="283" text-anchor="middle">❄</text>
+    <text class="s" font-size="11" font-weight="600" x="487" y="304" text-anchor="middle" fill="#7A6210">Frozen Weights</text>
+    <text class="m" font-size="12" x="458" y="322">W<tspan font-size="9" dy="3.5">0</tspan><tspan dy="-3.5"> (d × k)</tspan></text>
+    <text class="s" font-size="9.5" x="487" y="339" text-anchor="middle" fill="#8A7A2E">4-bit NF4</text>
+
+    <!-- LoRA A / B -->
+    <rect x="560" y="253" width="78" height="40" rx="8" fill="#FBE3C9" stroke="#D98032" stroke-width="1.4" filter="url(#sh)"/>
+    <text class="s" font-size="11" font-weight="600" x="599" y="269" text-anchor="middle" fill="#8C4A12">🔥 LoRA A</text>
+    <text class="m" font-size="10.5" x="599" y="285" text-anchor="middle" fill="#8C4A12">(r × k)</text>
+    <path class="lna" d="M599,293 V322"/>
+    <rect x="560" y="325" width="78" height="40" rx="8" fill="#FBE3C9" stroke="#D98032" stroke-width="1.4" filter="url(#sh)"/>
+    <text class="s" font-size="11" font-weight="600" x="599" y="341" text-anchor="middle" fill="#8C4A12">🔥 LoRA B</text>
+    <text class="m" font-size="10.5" x="599" y="357" text-anchor="middle" fill="#8C4A12">(d × r)</text>
+
+    <!-- Merge W0 + BA -->
+    <path class="lna" d="M487,365 V399 Q487,405 493,405 H528"/>
+    <path class="lna" d="M599,365 V399 Q599,405 593,405 H556"/>
+    <circle cx="542" cy="405" r="11" fill="#FFFFFF" stroke="#37474F" stroke-width="1.5"/>
+    <path d="M536.5,405 H547.5 M542,399.5 V410.5" stroke="#37474F" stroke-width="1.6"/>
+    <path class="lna" d="M542,416 V577"/>
+    <text class="m" font-size="12" x="552" y="448">h = W<tspan font-size="9" dy="3.5">0</tspan><tspan dy="-3.5">x + BAx</tspan></text>
+
+    <!-- LoRA annotations -->
+    <text class="m" font-size="11" x="487" y="445" text-anchor="middle" fill="#5A6B7B">ΔW = BA</text>
+    <text class="m" font-size="10.5" x="487" y="463" text-anchor="middle" fill="#5A6B7B">r ≪ min(d, k)</text>
+    <text class="m" font-size="11" x="448" y="481" fill="#5A6B7B">W = W<tspan font-size="8.5" dy="3.5">0</tspan><tspan dy="-3.5"> + ΔW</tspan></text>
+
+    <!-- Trainability legend -->
+    <text class="s" font-size="10" x="396" y="534" text-anchor="middle" fill="#64748B">❄ Frozen (4-bit)&#160;&#160;·&#160;&#160;🔥 LoRA trainable</text>
+
+    <!-- H -> Mean Pooling -> z -->
+    <text class="m" font-size="14" font-weight="700" x="262" y="556" fill="#44608C">H<tspan font-size="10" dy="-6">(e)</tspan></text>
+    <text class="m" font-size="14" font-weight="700" x="554" y="556" fill="#8A7A2E">H<tspan font-size="10" dy="-6">(d)</tspan></text>
+    <rect x="185" y="580" width="130" height="32" rx="8" fill="url(#gPurp)" stroke="#8E6BB8" stroke-width="1.4" filter="url(#sh)"/>
+    <text class="s" font-size="12" font-weight="600" x="250" y="600" text-anchor="middle" fill="#4A3A78">Mean Pooling</text>
+    <rect x="477" y="580" width="130" height="32" rx="8" fill="url(#gPurp)" stroke="#8E6BB8" stroke-width="1.4" filter="url(#sh)"/>
+    <text class="s" font-size="12" font-weight="600" x="542" y="600" text-anchor="middle" fill="#4A3A78">Mean Pooling</text>
+    <path class="lna" d="M250,612 V642"/>
+    <path class="lna" d="M542,612 V642"/>
+    <text class="m" font-size="14.5" font-weight="700" x="243" y="666" text-anchor="middle" fill="#44608C">z</text>
+    <text class="m" font-size="10" font-weight="700" x="250" y="660" fill="#44608C">(e)</text>
+    <text class="m" font-size="14.5" font-weight="700" x="535" y="666" text-anchor="middle" fill="#8A7A2E">z</text>
+    <text class="m" font-size="10" font-weight="700" x="542" y="660" fill="#8A7A2E">(d)</text>
+
+    <!-- Stage badges -->
+    <g>
+      <circle cx="120" cy="30" r="10" fill="#334155" stroke="#FFFFFF" stroke-width="1.5"/>
+      <text class="s" font-size="10.5" font-weight="700" x="120" y="33.5" text-anchor="middle" fill="#FFFFFF">1</text>
+      <circle cx="50" cy="150" r="10" fill="#334155" stroke="#FFFFFF" stroke-width="1.5"/>
+      <text class="s" font-size="10.5" font-weight="700" x="50" y="153.5" text-anchor="middle" fill="#FFFFFF">2</text>
+      <circle cx="396" cy="596" r="10" fill="#334155" stroke="#FFFFFF" stroke-width="1.5"/>
+      <text class="s" font-size="10.5" font-weight="700" x="396" y="599.5" text-anchor="middle" fill="#FFFFFF">3</text>
+      <circle cx="830" cy="60" r="10" fill="#334155" stroke="#FFFFFF" stroke-width="1.5"/>
+      <text class="s" font-size="10.5" font-weight="700" x="830" y="63.5" text-anchor="middle" fill="#FFFFFF">4</text>
+      <circle cx="960" cy="584" r="10" fill="#334155" stroke="#FFFFFF" stroke-width="1.5"/>
+      <text class="s" font-size="10.5" font-weight="700" x="960" y="587.5" text-anchor="middle" fill="#FFFFFF">5</text>
+    </g>
+
+    <!-- Caption (a) -->
+    <rect x="120" y="713" width="27" height="18" rx="9" fill="#334155"/>
+    <text class="s" font-size="11" font-weight="700" x="133.5" y="726" text-anchor="middle" fill="#FFFFFF">a</text>
+    <text class="s" font-size="12" x="156" y="726" fill="#455A64">Dual-stream encoding: BERT encoder (full fine-tuning) &amp; 4-bit LLM decoder (LoRA)</text>
+
+    <!-- Divider -->
+    <line x1="765" y1="45" x2="765" y2="700" stroke="#C5CBD3" stroke-width="1.2" stroke-dasharray="2 5"/>
+
+    <!-- ============ PANEL (b) ============ -->
+
+    <text class="m" font-size="14" font-weight="700" x="983" y="26" text-anchor="middle" fill="#44608C">z</text>
+    <text class="m" font-size="10" font-weight="700" x="990" y="20" fill="#44608C">(e)</text>
+    <text class="m" font-size="14" font-weight="700" x="1255" y="26" text-anchor="middle" fill="#8A7A2E">z</text>
+    <text class="m" font-size="10" font-weight="700" x="1262" y="20" fill="#8A7A2E">(d)</text>
+    <path class="lna" d="M990,34 V56"/>
+    <path class="lna" d="M1262,34 V56"/>
+
+    <!-- Fusion module -->
+    <rect x="830" y="60" width="590" height="175" rx="16" fill="url(#gPink)" stroke="#C06C94" stroke-width="1.6" filter="url(#shc)"/>
+    <text class="s" font-size="13.5" font-weight="700" x="1125" y="86" text-anchor="middle" fill="#8E3D63" letter-spacing="0.3">Self-Attention Fusion Module</text>
+    <rect x="1100" y="92" width="50" height="3" rx="1.5" fill="#C06C94"/>
+
+    <!-- formula -->
+    <text class="mu" font-size="13.5" x="905" y="130">Attention(</text>
+    <text class="m" font-size="13.5" x="971" y="130">Q, K, V</text>
+    <text class="mu" font-size="13.5" x="1021" y="130">) = Softmax</text>
+    <text class="mu" font-size="32" x="1097" y="139" fill="#455A64">(</text>
+    <text class="m" font-size="13" x="1140" y="119" text-anchor="middle">QK</text>
+    <text class="m" font-size="9.5" x="1154" y="113">T</text>
+    <path d="M1115,126.5 H1175" stroke="#263238" stroke-width="1.1"/>
+    <path d="M1125,141 l2.5,-1.5 2.5,6.5 4,-13.5 H1156" stroke="#263238" stroke-width="1.1" fill="none"/>
+    <text class="m" font-size="13" x="1140" y="146">d</text>
+    <text class="m" font-size="9" x="1148.5" y="149">k</text>
+    <text class="mu" font-size="32" x="1180" y="139" fill="#455A64">)</text>
+    <text class="m" font-size="13.5" x="1198" y="130">V</text>
+
+    <!-- Q K V chips -->
+    <rect x="917" y="168" width="42" height="30" rx="7" fill="#E2D8F3" stroke="#7A5FB5" stroke-width="1.4" filter="url(#sh)"/>
+    <text class="m" font-size="12.5" x="934" y="187" text-anchor="middle" fill="#4A3A78">Q</text><text class="m" font-size="9" x="941" y="190.5" fill="#4A3A78">e</text>
+    <rect x="969" y="168" width="42" height="30" rx="7" fill="#F7D9E6" stroke="#C2477E" stroke-width="1.4" filter="url(#sh)"/>
+    <text class="m" font-size="12.5" x="986" y="187" text-anchor="middle" fill="#7A2B50">K</text><text class="m" font-size="9" x="993" y="190.5" fill="#7A2B50">e</text>
+    <rect x="1021" y="168" width="42" height="30" rx="7" fill="#F3CBD6" stroke="#A93256" stroke-width="1.4" filter="url(#sh)"/>
+    <text class="m" font-size="12.5" x="1038" y="187" text-anchor="middle" fill="#6E1F38">V</text><text class="m" font-size="9" x="1045" y="190.5" fill="#6E1F38">e</text>
+
+    <rect x="1163" y="168" width="42" height="30" rx="7" fill="#E2D8F3" stroke="#7A5FB5" stroke-width="1.4" filter="url(#sh)"/>
+    <text class="m" font-size="12.5" x="1180" y="187" text-anchor="middle" fill="#4A3A78">Q</text><text class="m" font-size="9" x="1187" y="190.5" fill="#4A3A78">d</text>
+    <rect x="1215" y="168" width="42" height="30" rx="7" fill="#F7D9E6" stroke="#C2477E" stroke-width="1.4" filter="url(#sh)"/>
+    <text class="m" font-size="12.5" x="1232" y="187" text-anchor="middle" fill="#7A2B50">K</text><text class="m" font-size="9" x="1239" y="190.5" fill="#7A2B50">d</text>
+    <text class="mu" font-size="14" x="1273" y="189" text-anchor="middle" fill="#607D8B">⋯</text>
+    <rect x="1291" y="168" width="42" height="30" rx="7" fill="#F3CBD6" stroke="#A93256" stroke-width="1.4" filter="url(#sh)"/>
+    <text class="m" font-size="12.5" x="1308" y="187" text-anchor="middle" fill="#6E1F38">V</text><text class="m" font-size="9" x="1315" y="190.5" fill="#6E1F38">d</text>
+
+    <!-- converge -->
+    <path class="ln" d="M938,198 C938,216 1125,210 1125,228"/>
+    <path class="ln" d="M990,198 C990,216 1125,210 1125,228"/>
+    <path class="ln" d="M1042,198 C1042,214 1125,210 1125,228"/>
+    <path class="ln" d="M1184,198 C1184,214 1125,210 1125,228"/>
+    <path class="ln" d="M1236,198 C1236,216 1125,210 1125,228"/>
+    <path class="ln" d="M1312,198 C1312,216 1125,210 1125,228"/>
+    <circle class="dot" cx="1125" cy="228" r="2.6"/>
+    <path class="lna" d="M1125,228 V265"/>
+    <text class="m" font-size="13" font-weight="700" x="1137" y="252" fill="#8E3D63">Z<tspan font-size="9" dy="3.5">fused</tspan></text>
+
+    <!-- Fused vector -->
+    <rect x="1018" y="268" width="214" height="30" rx="8" fill="url(#gFuse)" stroke="#A04E96" stroke-width="1.5" filter="url(#sh)"/>
+    <text class="s" font-size="12.5" font-weight="600" x="1118" y="287.5" text-anchor="end" fill="#6E2E66">Fused Vector</text>
+    <text class="m" font-size="12" x="1126" y="287.5" fill="#6E2E66">( Z</text>
+    <text class="m" font-size="9" x="1145" y="291" fill="#6E2E66">fused</text>
+    <text class="m" font-size="12" x="1166" y="287.5" fill="#6E2E66">)</text>
+    <path class="lna" d="M1125,298 V317"/>
+
+    <!-- Hidden 1 -->
+    <text class="s" font-size="10.5" font-weight="600" fill="#607D8B" letter-spacing="0.5" transform="rotate(-90 951 357)" x="951" y="357" text-anchor="middle">Hidden 1</text>
+    <path d="M967,322 H963 V392 H967" stroke="#90A4AE" stroke-width="1.1" fill="none"/>
+    <rect x="975" y="320" width="300" height="26" rx="6" fill="#DCE9F8" stroke="#5B8BC9" stroke-width="1.3" filter="url(#sh)"/>
+    <text class="s" font-size="11.5" font-weight="600" x="1058" y="337" fill="#2F5A8F">Linear (</text>
+    <text class="m" font-size="12" x="1106" y="337" fill="#2F5A8F">D</text>
+    <text class="m" font-size="8.5" x="1116" y="340" fill="#2F5A8F">fused</text>
+    <text class="s" font-size="11.5" font-weight="600" x="1138" y="337" fill="#2F5A8F">→ 768 )</text>
+    <rect x="975" y="348" width="300" height="22" rx="6" fill="#FCEFD4" stroke="#D9A441" stroke-width="1.3" filter="url(#sh)"/>
+    <text class="s" font-size="11" font-weight="600" x="1125" y="362.5" text-anchor="middle" fill="#8A6210">ReLU Activation</text>
+    <rect x="975" y="372" width="300" height="22" rx="6" fill="#DFF2EF" stroke="#58A294" stroke-width="1.3" filter="url(#sh)"/>
+    <text class="s" font-size="11" font-weight="600" x="1125" y="386.5" text-anchor="middle" fill="#2E6B60">Dropout (Regularization)</text>
+    <path class="lna" d="M1125,394 V405"/>
+
+    <!-- Hidden 2 -->
+    <text class="s" font-size="10.5" font-weight="600" fill="#607D8B" letter-spacing="0.5" transform="rotate(-90 951 445)" x="951" y="445" text-anchor="middle">Hidden 2</text>
+    <path d="M967,410 H963 V480 H967" stroke="#90A4AE" stroke-width="1.1" fill="none"/>
+    <rect x="975" y="408" width="300" height="26" rx="6" fill="#DCE9F8" stroke="#5B8BC9" stroke-width="1.3" filter="url(#sh)"/>
+    <text class="s" font-size="11.5" font-weight="600" x="1125" y="425" text-anchor="middle" fill="#2F5A8F">Linear ( 768 → 256 )</text>
+    <rect x="975" y="436" width="300" height="22" rx="6" fill="#FCEFD4" stroke="#D9A441" stroke-width="1.3" filter="url(#sh)"/>
+    <text class="s" font-size="11" font-weight="600" x="1125" y="450.5" text-anchor="middle" fill="#8A6210">ReLU Activation</text>
+    <rect x="975" y="460" width="300" height="22" rx="6" fill="#DFF2EF" stroke="#58A294" stroke-width="1.3" filter="url(#sh)"/>
+    <text class="s" font-size="11" font-weight="600" x="1125" y="474.5" text-anchor="middle" fill="#2E6B60">Dropout (Regularization)</text>
+    <path class="lna" d="M1125,482 V493"/>
+
+    <!-- Hidden 3 -->
+    <text class="s" font-size="10.5" font-weight="600" fill="#607D8B" letter-spacing="0.5" transform="rotate(-90 951 533)" x="951" y="533" text-anchor="middle">Hidden 3</text>
+    <path d="M967,498 H963 V568 H967" stroke="#90A4AE" stroke-width="1.1" fill="none"/>
+    <rect x="975" y="496" width="300" height="26" rx="6" fill="#DCE9F8" stroke="#5B8BC9" stroke-width="1.3" filter="url(#sh)"/>
+    <text class="s" font-size="11.5" font-weight="600" x="1125" y="513" text-anchor="middle" fill="#2F5A8F">Linear ( 256 → 64 )</text>
+    <rect x="975" y="524" width="300" height="22" rx="6" fill="#FCEFD4" stroke="#D9A441" stroke-width="1.3" filter="url(#sh)"/>
+    <text class="s" font-size="11" font-weight="600" x="1125" y="538.5" text-anchor="middle" fill="#8A6210">ReLU Activation</text>
+    <rect x="975" y="548" width="300" height="22" rx="6" fill="#DFF2EF" stroke="#58A294" stroke-width="1.3" filter="url(#sh)"/>
+    <text class="s" font-size="11" font-weight="600" x="1125" y="562.5" text-anchor="middle" fill="#2E6B60">Dropout (Regularization)</text>
+    <path class="lna" d="M1125,570 V581"/>
+
+    <!-- Output -->
+    <rect x="960" y="584" width="330" height="32" rx="8" fill="url(#gOut)" stroke="#C0503C" stroke-width="1.5" filter="url(#sh)"/>
+    <text class="s" font-size="12.5" font-weight="700" x="1125" y="604.5" text-anchor="middle" fill="#8C2F1B">Linear Output Layer ( 64 → 3 logits )</text>
+    <path class="lna" d="M1125,616 V641"/>
+    <text class="m" font-size="16" font-weight="700" x="1125" y="664" text-anchor="middle">ŷ</text>
+    <text class="m" font-size="10.5" x="1125" y="684" text-anchor="middle" fill="#78909C">ŷ ∈ { Entailment, Neutral, Contradiction }</text>
+
+    <!-- Caption (b) -->
+    <rect x="958" y="713" width="27" height="18" rx="9" fill="#334155"/>
+    <text class="s" font-size="11" font-weight="700" x="971.5" y="726" text-anchor="middle" fill="#FFFFFF">b</text>
+    <text class="s" font-size="12" x="994" y="726" fill="#455A64">Self-attention fusion &amp; MLP classification head</text>
+  </svg>
+  </main>
+
+  <p class="caption" contenteditable="true" spellcheck="false"><b>Figure 1:</b> Overall architecture of the proposed hybrid framework for Vietnamese Natural Language Inference. <b>(a)</b> The premise–hypothesis pair is encoded in parallel by a fully fine-tuned BERT encoder and a 4-bit quantized LLM decoder fine-tuned with LoRA adapters; mean pooling yields the sentence representations <i>z</i><sup>(e)</sup> and <i>z</i><sup>(d)</sup>. <b>(b)</b> The two representations are integrated by a self-attention fusion module, and the fused vector is classified by a three-layer MLP head into the three NLI labels. Pipeline stages: ① input pair, ② dual-stream encoding, ③ mean pooling, ④ self-attention fusion, ⑤ classification.</p>
+  <p class="hint">Caption click để sửa trực tiếp · PNG 4× đủ chuẩn ~300 DPI cho bản in · SVG dùng cho LaTeX/Overleaf (chèn qua Inkscape → PDF)</p>
+</div>
+
+<script>
+function svgString(){
+  const s = document.getElementById('fig').cloneNode(true);
+  s.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  return new XMLSerializer().serializeToString(s);
+}
+function dl(href, name){
+  const a = document.createElement('a');
+  a.href = href; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function dlSVG(){
+  const b = new Blob([svgString()], {type:'image/svg+xml;charset=utf-8'});
+  const u = URL.createObjectURL(b);
+  dl(u, 'ViHLM_NLI_architecture.svg');
+  setTimeout(()=>URL.revokeObjectURL(u), 4000);
+}
+function dlPNG(k){
+  const b = new Blob([svgString()], {type:'image/svg+xml;charset=utf-8'});
+  const u = URL.createObjectURL(b);
+  const img = new Image();
+  img.onload = function(){
+    const c = document.createElement('canvas');
+    c.width = 1500*k; c.height = 760*k;
+    const x = c.getContext('2d');
+    x.fillStyle = '#ffffff'; x.fillRect(0,0,c.width,c.height);
+    x.drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(u);
+    c.toBlob(function(pb){
+      const pu = URL.createObjectURL(pb);
+      dl(pu, 'ViHLM_NLI_architecture@'+k+'x.png');
+      setTimeout(()=>URL.revokeObjectURL(pu), 4000);
+    }, 'image/png');
+  };
+  img.src = u;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+[shell_environment_policy]
+inherit = "core"
+
+[shell_environment_policy.set]
+ANTHROPIC_BASE_URL = "https://api.z.ai/api/anthropic"
+ANTHROPIC_AUTH_TOKEN = "8bc63ed2152642c1a6a4179e969b5a6a.io4buMhh2Q6VQg6o"
+ANTHROPIC_DEFAULT_SONNET_MODEL = "glm-4.7"
+ANTHROPIC_DEFAULT_OPUS_MODEL = "glm-5.1"
+ANTHROPIC_DEFAULT_HAIKU_MODEL = "glm-4.7"
+CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1"
